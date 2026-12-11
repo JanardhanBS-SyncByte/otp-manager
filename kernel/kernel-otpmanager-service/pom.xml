@@ -97,7 +97,6 @@
 		<maven.deploy.plugin.version>3.1.4</maven.deploy.plugin.version>
 		<maven.source.plugin.version>3.4.0</maven.source.plugin.version>
 		<maven.gpg.plugin.version>3.2.8</maven.gpg.plugin.version>
-		<maven.antrun.plugin.version>3.1.0</maven.antrun.plugin.version>
 		<!-- kattu CI greps pl.project13.maven:git-commit-id-plugin. 4.9.10 is last under that GAV. -->
 		<git.commit.id.plugin.version>4.9.10</git.commit.id.plugin.version>
 		<central.publishing.maven.plugin.version>0.11.0</central.publishing.maven.plugin.version>
@@ -579,7 +578,7 @@
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
 				<configuration>
-					<!-- ZIP layout keeps java -jar and loader.path. Boot 4 does not set the executable bit. -->
+					<!-- Boot 4 removed the executable flag; ZIP layout supports java -jar and loader.path -->
 					<layout>ZIP</layout>
 				</configuration>
 				<executions>
@@ -596,29 +595,6 @@
 						</goals>
 						<configuration>
 							<attach>false</attach>
-						</configuration>
-					</execution>
-				</executions>
-			</plugin>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-antrun-plugin</artifactId>
-				<version>${maven.antrun.plugin.version}</version>
-				<executions>
-					<execution>
-						<id>mark-repackaged-jar-executable</id>
-						<phase>package</phase>
-						<goals>
-							<goal>run</goal>
-						</goals>
-						<configuration>
-							<target>
-								<!-- CI zips only jars with the executable bit, then publishes that zip as otp-manager. -->
-								<exec executable="chmod" osfamily="unix" failifexecutionfails="true">
-									<arg value="a+x"/>
-									<arg value="${project.build.directory}/${project.build.finalName}.jar"/>
-								</exec>
-							</target>
 						</configuration>
 					</execution>
 				</executions>
