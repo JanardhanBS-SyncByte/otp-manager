@@ -24,6 +24,7 @@ local.properties
 test.txt
 .idea/
 .local/
+kernel/kernel-otpmanager-service/.local/
 */.classpath
 */.project
 */.settings/
