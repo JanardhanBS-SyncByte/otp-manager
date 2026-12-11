@@ -23,7 +23,10 @@ local.properties
 .DS_Store
 test.txt
 .idea/
-.settings/
+.local/
+*/.classpath
+*/.project
+*/.settings/
 .sonarlint/
 .recommenders/
 /.recommenders/
